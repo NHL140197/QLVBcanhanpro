@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
-import type { User } from 'firebase/auth';
+import type { LocalAccountUser } from './services/accountService';
 import {
   TabType,
   Document,
@@ -59,7 +59,7 @@ const TabLoadingFallback: React.FC = () => (
 const splashPreviewImage = './app-logo.png';
 
 type AppProps = {
-  accountUser: User;
+  accountUser: LocalAccountUser;
   onSignOut: () => Promise<void>;
 };
 
@@ -753,3 +753,4 @@ export default function App({ accountUser, onSignOut }: AppProps) {
     </div>
   );
 }
+
