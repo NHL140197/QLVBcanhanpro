@@ -9,7 +9,7 @@ interface InstallApkModalProps {
 }
 
 export const InstallApkModal: React.FC<InstallApkModalProps> = ({ isOpen, onClose }) => {
-  const { isInstallable, isInstalled, install } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [installing, setInstalling] = useState(false);
 
   if (!isOpen) return null;
@@ -66,14 +66,20 @@ export const InstallApkModal: React.FC<InstallApkModalProps> = ({ isOpen, onClos
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-amber-950">
               <div className="flex items-start gap-2.5">
                 <Info className="mt-0.5 h-4 w-4 shrink-0" />
-                <p className="text-xs leading-5">Nếu trình duyệt chưa hiện nút cài đặt, mở menu trình duyệt rồi chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.</p>
+                <p className="text-xs leading-5">
+                  {isIOS ? (
+                    <>Trên iPhone/iPad, mở bằng Safari, chạm nút <strong>Chia sẻ</strong> rồi chọn <strong>Thêm vào MH chính</strong>.</>
+                  ) : (
+                    <>Trên Android, mở menu Chrome (⋮) rồi chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.</>
+                  )}
+                </p>
               </div>
             </div>
           )}
 
           <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-slate-600">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <p className="text-xs leading-5">Phiên bản này chưa kèm APK Android riêng. Hãy cài bản PWA từ trình duyệt để dùng đúng phiên bản QLVB có đăng nhập tài khoản.</p>
+            <p className="text-xs leading-5">QLVB chạy trên điện thoại dạng PWA. Hãy mở địa chỉ triển khai HTTPS trên điện thoại để cài; địa chỉ localhost chỉ hoạt động trên máy đang chạy app. Bản APK riêng chưa được phát hành.</p>
           </div>
         </div>
 

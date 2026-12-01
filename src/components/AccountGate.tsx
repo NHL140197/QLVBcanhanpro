@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowRight, BadgeCheck, KeyRound, LoaderCircle, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BadgeCheck, KeyRound, LoaderCircle, Mail, ShieldCheck, Smartphone } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import emblem from '../assets/cand-emblem.png';
 import {
@@ -11,6 +11,7 @@ import {
   subscribeToAccount,
 } from '../services/accountService';
 import { setActiveAccountUid } from '../services/accountScopedStorage';
+import { usePWAInstall } from '../hooks/usePWAInstall';
 
 type AccountGateProps = {
   children: (user: User, onSignOut: () => Promise<void>) => ReactNode;
@@ -44,6 +45,7 @@ export function AccountGate({ children }: AccountGateProps) {
 }
 
 function AccountSignIn() {
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [mode, setMode] = useState<AccountMode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -208,6 +210,27 @@ function AccountSignIn() {
         <div className="mt-6 flex items-start gap-2.5 rounded-xl bg-slate-50 px-3.5 py-3 text-[11px] leading-5 text-slate-500">
           <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
           <p>Mỗi tài khoản lưu dữ liệu riêng trên thiết bị này. Đăng nhập không tự đồng bộ dữ liệu sang thiết bị khác.</p>
+        </div>
+
+        <div className="mt-3 rounded-xl border border-blue-100 bg-blue-50 p-3.5 text-blue-950">
+          <div className="flex items-start gap-2.5">
+            <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-blue-800" />
+            <div className="text-[11px] leading-5">
+              <p className="font-bold">Dùng QLVB trên điện thoại</p>
+              {isInstalled ? (
+                <p className="mt-0.5">QLVB đã được thêm vào màn hình chính của thiết bị này.</p>
+              ) : isInstallable ? (
+                <button type="button" onClick={() => void install()} className="mt-1 min-h-9 rounded-lg bg-blue-900 px-3 font-bold text-white">Cài đặt QLVB</button>
+              ) : (
+                <p className="mt-0.5">
+                  {isIOS
+                    ? 'Mở bằng Safari, chọn Chia sẻ → Thêm vào màn hình chính.'
+                    : 'Trên Android, mở menu Chrome rồi chọn Cài đặt ứng dụng/Thêm vào màn hình chính.'}
+                  {' '}Cần mở địa chỉ HTTPS đã triển khai; localhost trên máy tính không dùng được từ điện thoại.
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       </section>
     </main>

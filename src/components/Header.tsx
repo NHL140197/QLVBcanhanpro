@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Bell, LogOut, RefreshCw, UserRound } from 'lucide-react';
+import { Bell, Download, LogOut, RefreshCw, UserRound } from 'lucide-react';
 import { sendSystemPushNotification } from '../hooks/useNotifications';
 import appLogo from '../assets/cand-emblem.png';
 
@@ -18,6 +18,7 @@ export const Header: React.FC<HeaderProps> = ({
   isSyncActive = false,
   onOpenNotifications,
   onOpenSync,
+  onOpenInstallGuide,
   accountEmail,
   onSignOut,
 }) => {
@@ -161,6 +162,13 @@ export const Header: React.FC<HeaderProps> = ({
             {accountMenuOpen && (
               <div className="absolute right-0 top-11 z-50 w-64 rounded-xl border border-slate-200 bg-white p-3 text-slate-800 shadow-xl">
                 <p className="break-all px-1 pb-2 text-xs font-semibold text-slate-600">{accountEmail}</p>
+                <button
+                  type="button"
+                  onClick={() => { setAccountMenuOpen(false); onOpenInstallGuide(); }}
+                  className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2.5 text-left text-sm font-bold text-blue-900 transition hover:bg-blue-50"
+                >
+                  <Download className="h-4 w-4" /> Cài đặt trên điện thoại
+                </button>
                 <button
                   type="button"
                   onClick={() => { setAccountMenuOpen(false); void onSignOut(); }}

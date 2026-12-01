@@ -17,6 +17,8 @@
 2. Trong **Authentication → Settings → Authorized domains**, thêm `localhost` và tên miền triển khai của ứng dụng.
 3. Xác nhận cấu hình Firebase trong `firebase-applet-config.json` trỏ tới đúng Firebase project.
 
+Nếu app báo `auth/operation-not-allowed`, Email/Password chưa được bật ở bước 1. Nếu báo `auth/unauthorized-domain`, thêm đúng host của địa chỉ triển khai ở bước 2. App hiển thị mã lỗi Firebase để dễ xác định trường hợp khác.
+
 QLVB lưu dữ liệu nghiệp vụ trên thiết bị, với khóa lưu trữ riêng theo Firebase UID. Đăng nhập không tự tải dữ liệu lên Firebase; để dùng nhiều thiết bị, hãy cấu hình đồng bộ Google Sheets hoặc Google Drive trong ứng dụng.
 
 ## Chạy và kiểm tra
@@ -31,6 +33,10 @@ npm run build
 ```
 
 Để build cho GitHub Pages ở repo dạng project page, đặt `GITHUB_PAGES=true` và `VITE_BASE_PATH=/ten-repo/`. Nếu dùng custom domain hoặc localhost, giữ base path `/`.
+
+## Dùng trên điện thoại
+
+QLVB là PWA, không phải APK phát hành sẵn. Cần triển khai app lên một địa chỉ HTTPS trước, sau đó mở địa chỉ đó trên điện thoại: Chrome Android chọn **Cài đặt ứng dụng/Thêm vào màn hình chính**; Safari iPhone chọn **Chia sẻ → Thêm vào màn hình chính**. `localhost` trên máy tính không phải địa chỉ để mở từ điện thoại.
 
 ## Biểu trưng
 

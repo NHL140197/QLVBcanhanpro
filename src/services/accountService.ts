@@ -63,7 +63,18 @@ export function getAccountErrorMessage(error: unknown): string {
       return 'Đăng nhập email/mật khẩu chưa được bật trong Firebase Authentication.';
     case 'auth/unauthorized-domain':
       return 'Tên miền hiện tại chưa được thêm vào danh sách Authorized domains của Firebase.';
+    case 'auth/invalid-api-key':
+    case 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
+      return 'Firebase API key không hợp lệ. Kiểm tra firebase-applet-config.json.';
+    case 'auth/app-not-authorized':
+      return 'Ứng dụng chưa được phép dùng Firebase project này. Kiểm tra API key và cấu hình Firebase.';
+    case 'auth/unverified-email':
+      return 'Email chưa được xác minh. Hãy mở thư xác minh Firebase gửi tới hộp thư của bạn.';
+    case 'auth/user-disabled':
+      return 'Tài khoản này đã bị vô hiệu hóa trong Firebase. Hãy liên hệ quản trị viên.';
     default:
-      return 'Chưa thể xác thực tài khoản. Hãy thử lại sau.';
+      return code
+        ? `Firebase chưa thể xác thực tài khoản (mã ${code}). Kiểm tra cấu hình Firebase hoặc thử lại sau.`
+        : 'Chưa thể xác thực tài khoản. Hãy kiểm tra kết nối mạng rồi thử lại.';
   }
 }
