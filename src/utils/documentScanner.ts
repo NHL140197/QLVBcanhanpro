@@ -935,7 +935,13 @@ async function scanWithOfflineTesseract(
   const { createWorker } = await import('tesseract.js');
 
   let currentPhaseLabel = 'OCR máy [1/3]: Đọc Cơ quan, Số VB & Trích yếu';
+  const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
   const worker = await createWorker('vie', 1, {
+    workerPath: `${baseUrl}/tesseract/worker.min.js`,
+    corePath: `${baseUrl}/tesseract/core`,
+    langPath: `${baseUrl}/tesseract/lang/4.0.0_best_int`,
+    workerBlobURL: false,
+    cacheMethod: 'none',
     logger: (m: { status?: string; progress?: number }) => {
       if (options.signal?.aborted) return;
       const pct = typeof m.progress === 'number' ? Math.round(m.progress * 100) : 0;

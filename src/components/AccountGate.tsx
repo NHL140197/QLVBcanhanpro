@@ -229,6 +229,7 @@ function AccountSignIn() {
                   {' '}Cần mở địa chỉ HTTPS đã triển khai; localhost trên máy tính không dùng được từ điện thoại.
                 </p>
               )}
+              <p className="mt-1 text-blue-900/75">Đăng nhập một lần khi có mạng; sau đó có thể mở và làm việc với dữ liệu đã lưu trên máy khi ngoại tuyến.</p>
             </div>
           </div>
         </div>

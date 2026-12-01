@@ -32,11 +32,11 @@ npm run lint
 npm run build
 ```
 
-Để build cho GitHub Pages ở repo dạng project page, đặt `GITHUB_PAGES=true` và `VITE_BASE_PATH=/ten-repo/`. Nếu dùng custom domain hoặc localhost, giữ base path `/`.
+Để build cho GitHub Pages ở repo dạng project page, đặt `GITHUB_PAGES=true` và `VITE_BASE_PATH=/ten-repo/`. URL của bản này là `https://nhl140197.github.io/QLVBcanhanpro/`.
 
 ## Dùng trên điện thoại
 
-QLVB là PWA, không phải APK phát hành sẵn. Cần triển khai app lên một địa chỉ HTTPS trước, sau đó mở địa chỉ đó trên điện thoại: Chrome Android chọn **Cài đặt ứng dụng/Thêm vào màn hình chính**; Safari iPhone chọn **Chia sẻ → Thêm vào màn hình chính**. `localhost` trên máy tính không phải địa chỉ để mở từ điện thoại.
+QLVB là PWA cài trên điện thoại từ `https://nhl140197.github.io/QLVBcanhanpro/`: Chrome Android chọn **Cài đặt ứng dụng/Thêm vào màn hình chính**; Safari iPhone chọn **Chia sẻ → Thêm vào màn hình chính**. Mở ứng dụng khi có mạng lần đầu và đăng nhập để lưu phiên. App shell, OCR tiếng Việt và dữ liệu nhập trên máy được lưu cục bộ; AI trực tuyến và đồng bộ Google cần mạng.
 
 ## Biểu trưng
 

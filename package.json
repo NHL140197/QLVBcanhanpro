@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
+    "prepare:offline": "node scripts/prepare-offline-assets.mjs",
+    "predev": "npm run prepare:offline",
+    "prebuild": "npm run prepare:offline",
     "build": "vite build",
     "build:apk": "npm run build && python3 scripts/package_apk.py",
     "preview": "vite preview",
@@ -18,6 +21,7 @@
     "@capacitor/local-notifications": "7.0.0",
     "@google/genai": "^3.6.1",
     "@tailwindcss/vite": "^4.3.3",
+    "@tesseract.js-data/vie": "^1.0.0",
     "@vitejs/plugin-react": "^6.1.1",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
