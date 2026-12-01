@@ -793,13 +793,6 @@ export interface DriveBackupFile {
   mimeType?: string;
 }
 
-export interface DriveUploadResult {
-  fileId: string;
-  name: string;
-  webViewLink: string;
-  webContentLink?: string;
-}
-
 const BACKUP_FOLDER_NAME = 'Backup_QLVB_Pro';
 
 /**
@@ -1008,71 +1001,3 @@ export async function downloadBackupFromDrive(
   return await res.arrayBuffer();
 }
 
-/**
- * Upload APK directly to Google Drive (kept for backward compatibility with InstallApkModal)
- */
-export async function uploadApkToDrive(
-  onStatusUpdate?: (status: string) => void
-): Promise<DriveUploadResult> {
-  const token = await getAccessToken();
-  if (!token) {
-    throw new Error('Chưa đăng nhập Google Drive hoặc phiên đã hết hạn. Vui lòng kết nối lại tài khoản Google.');
-  }
-
-  if (onStatusUpdate) onStatusUpdate('Đang tải tệp APK từ bộ nhớ ứng dụng...');
-  let apkRes = await fetch('./k02_mobile_qlvb_20.3.apk');
-  if (!apkRes.ok) apkRes = await fetch('./k02_mobile_qlvb_20.2.apk');
-  if (!apkRes.ok) apkRes = await fetch('./k02_mobile_qlvb.apk');
-  if (!apkRes.ok) {
-    throw new Error('Không tìm thấy tệp APK nội bộ để tải lên.');
-  }
-  const apkBlob = await apkRes.blob();
-
-  if (onStatusUpdate) onStatusUpdate(`Đang tải lên Google Drive (${(apkBlob.size / (1024 * 1024)).toFixed(1)} MB)...`);
-
-  const metadata = {
-    name: 'k02_mobile_qlvb_20.3.apk',
-    description: 'Ứng dụng QLVB trên Android',
-    mimeType: 'application/vnd.android.package-archive',
-  };
-
-  const boundary = '-------314159265358979323846';
-  const delimiter = `\r\n--${boundary}\r\n`;
-  const closeDelimiter = `\r\n--${boundary}--`;
-  const metadataContentType = 'Content-Type: application/json; charset=UTF-8\r\n\r\n';
-  const mediaContentType = `Content-Type: application/vnd.android.package-archive\r\n\r\n`;
-
-  const multipartBody = new Blob([
-    delimiter,
-    metadataContentType,
-    JSON.stringify(metadata),
-    delimiter,
-    mediaContentType,
-    apkBlob,
-    closeDelimiter
-  ], { type: `multipart/related; boundary=${boundary}` });
-
-  const uploadRes = await fetch(
-    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink,webContentLink',
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      body: multipartBody,
-    }
-  );
-
-  if (!uploadRes.ok) {
-    const errText = await uploadRes.text();
-    throwDriveApiError('Lỗi tải lên Google Drive', uploadRes.status, errText);
-  }
-
-  const fileData = await uploadRes.json();
-  return {
-    fileId: fileData.id,
-    name: fileData.name,
-    webViewLink: fileData.webViewLink,
-    webContentLink: fileData.webContentLink,
-  };
-}

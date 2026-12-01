@@ -1,4 +1,4 @@
-// Service Worker notification click handler for K02 Mobile QLVB PRO
+// Service Worker notification click handler for QLVB
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
 
