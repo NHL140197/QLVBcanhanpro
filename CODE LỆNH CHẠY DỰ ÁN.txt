@@ -1,0 +1,15 @@
+Yêu cầu Node.js 20 trở lên và npm.
+
+Tại thư mục dự án, chạy:
+
+  npm install
+  npm run dev
+
+Mở URL Local do Vite in ra trong terminal.
+
+Kiểm tra kiểu TypeScript và build bản production:
+
+  npm run lint
+  npm run build
+
+Muốn tạo tài khoản, bật Email/Password trong Firebase Authentication và thêm tên miền ứng dụng vào Authorized domains. Xem README.md để biết chi tiết.

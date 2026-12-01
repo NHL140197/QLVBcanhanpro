@@ -1,0 +1,8 @@
+{
+  "name": "QLVB",
+  "description": "Quản lý văn bản và theo dõi thời hạn báo cáo.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
