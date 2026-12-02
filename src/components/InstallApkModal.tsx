@@ -32,7 +32,7 @@ export const InstallApkModal: React.FC<InstallApkModalProps> = ({ isOpen, onClos
               <img src={emblem} alt="Công an hiệu Công an nhân dân" className="h-full w-full object-contain" />
             </div>
             <div>
-              <h2 id="install-qlvb-title" className="text-sm font-extrabold">Cài đặt QLVB</h2>
+              <h2 id="install-qlvb-title" className="text-sm font-extrabold">Cài đặt QLVB - PA02</h2>
               <p className="mt-0.5 text-[11px] text-blue-100/80">Thêm ứng dụng vào màn hình chính</p>
             </div>
           </div>
@@ -48,19 +48,19 @@ export const InstallApkModal: React.FC<InstallApkModalProps> = ({ isOpen, onClos
             </div>
             <div>
               <p className="font-bold text-blue-950">Bản cài đặt web (PWA)</p>
-              <p className="mt-1 text-xs leading-5 text-blue-900/75">Mở QLVB từ biểu tượng trên màn hình chính và dùng lại dữ liệu đã lưu trên thiết bị.</p>
+              <p className="mt-1 text-xs leading-5 text-blue-900/75">Mở QLVB - PA02 từ biểu tượng trên màn hình chính và dùng lại dữ liệu đã lưu trên thiết bị.</p>
             </div>
           </div>
 
           {isInstalled ? (
             <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-emerald-900">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-              <p className="text-xs font-semibold leading-5">QLVB đã được cài đặt trên thiết bị này.</p>
+              <p className="text-xs font-semibold leading-5">QLVB - PA02 đã được cài đặt trên thiết bị này.</p>
             </div>
           ) : isInstallable ? (
             <button type="button" onClick={handleInstall} disabled={installing} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 text-sm font-extrabold text-white shadow-md transition hover:bg-blue-800 active:scale-[0.99] disabled:opacity-60">
               <Download className="h-4 w-4" />
-              {installing ? 'Đang mở trình cài đặt…' : 'Cài đặt QLVB'}
+              {installing ? 'Đang mở trình cài đặt…' : 'Cài đặt QLVB - PA02'}
             </button>
           ) : (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-amber-950">
@@ -79,7 +79,7 @@ export const InstallApkModal: React.FC<InstallApkModalProps> = ({ isOpen, onClos
 
           <div className="flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-slate-600">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <p className="text-xs leading-5">QLVB chạy trên điện thoại dạng PWA. Hãy mở địa chỉ triển khai HTTPS trên điện thoại để cài; địa chỉ localhost chỉ hoạt động trên máy đang chạy app. Bản APK riêng chưa được phát hành.</p>
+            <p className="text-xs leading-5">QLVB - PA02 chạy trên điện thoại dạng PWA. Hãy mở địa chỉ triển khai HTTPS trên điện thoại để cài; địa chỉ localhost chỉ hoạt động trên máy đang chạy app. Bản APK riêng chưa được phát hành.</p>
           </div>
         </div>
 
@@ -90,3 +90,4 @@ export const InstallApkModal: React.FC<InstallApkModalProps> = ({ isOpen, onClos
     </div>
   );
 };
+

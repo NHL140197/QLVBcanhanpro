@@ -1,6 +1,6 @@
-# QLVB
+# QLVB - PA02
 
-Ứng dụng quản lý văn bản và theo dõi thời hạn báo cáo, dựa trên bản QLVB mẫu. Giao diện dùng biểu trưng Công an nhân dân; tài khoản email/mật khẩu được xác thực qua Firebase Authentication.
+Ứng dụng quản lý văn bản và theo dõi thời hạn báo cáo. Giao diện dùng biểu trưng Công an nhân dân; tên hiển thị là QLVB - PA02.
 
 ## Chức năng
 
@@ -9,17 +9,11 @@
 - Theo dõi kỳ báo cáo theo danh sách và lịch tháng.
 - Quét văn bản bằng OCR, nhập/xuất Excel và sao lưu JSON.
 - Đồng bộ Google Sheets/Drive và nhận thông báo hạn.
-- Tạo tài khoản, đăng nhập, đặt lại mật khẩu và đăng xuất.
+- Tạo tài khoản cục bộ bằng tên đăng nhập và mật khẩu.
 
-## Bật đăng nhập
+## Tài khoản và dữ liệu
 
-1. Trong Firebase Console, mở **Authentication → Sign-in method** và bật **Email/Password**.
-2. Trong **Authentication → Settings → Authorized domains**, thêm `localhost` và tên miền triển khai của ứng dụng.
-3. Xác nhận cấu hình Firebase trong `firebase-applet-config.json` trỏ tới đúng Firebase project.
-
-Nếu app báo `auth/operation-not-allowed`, Email/Password chưa được bật ở bước 1. Nếu báo `auth/unauthorized-domain`, thêm đúng host của địa chỉ triển khai ở bước 2. App hiển thị mã lỗi Firebase để dễ xác định trường hợp khác.
-
-QLVB lưu dữ liệu nghiệp vụ trên thiết bị, với khóa lưu trữ riêng theo Firebase UID. Đăng nhập không tự tải dữ liệu lên Firebase; để dùng nhiều thiết bị, hãy cấu hình đồng bộ Google Sheets hoặc Google Drive trong ứng dụng.
+Tài khoản được tạo trên thiết bị, không cần Gmail hay kết nối mạng. Mỗi tài khoản có vùng dữ liệu riêng trong trình duyệt/ứng dụng trên thiết bị đó; không tự đồng bộ giữa các thiết bị. Mật khẩu không thể khôi phục nếu quên. Google Drive/Sheets và các chức năng AI trực tuyến vẫn cần mạng.
 
 ## Chạy và kiểm tra
 
@@ -36,7 +30,7 @@ npm run build
 
 ## Dùng trên điện thoại
 
-QLVB là PWA cài trên điện thoại từ `https://nhl140197.github.io/QLVBcanhanpro/`: Chrome Android chọn **Cài đặt ứng dụng/Thêm vào màn hình chính**; Safari iPhone chọn **Chia sẻ → Thêm vào màn hình chính**. Tài khoản được tạo trên thiết bị bằng tên đăng nhập và mật khẩu, không cần Gmail. Sau khi cài ứng dụng lần đầu, có thể tạo tài khoản và làm việc ngoại tuyến. Tài khoản và dữ liệu lưu riêng theo thiết bị; AI trực tuyến và đồng bộ Google cần mạng.
+QLVB - PA02 là PWA cài trên điện thoại từ `https://nhl140197.github.io/QLVBcanhanpro/`: Chrome Android chọn **Cài đặt ứng dụng/Thêm vào màn hình chính**; Safari iPhone chọn **Chia sẻ → Thêm vào màn hình chính**. Sau khi tải ứng dụng lần đầu, có thể tạo tài khoản và làm việc ngoại tuyến. Tài khoản và dữ liệu lưu riêng theo thiết bị; AI trực tuyến và đồng bộ Google cần mạng.
 
 ## Biểu trưng
 

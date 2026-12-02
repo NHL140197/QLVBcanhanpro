@@ -331,8 +331,8 @@ async function updateNativeSchedules(reports: EnrichedReport[]): Promise<void> {
       if (count === 0) continue;
       notifications.push({
         id: SCHEDULE_IDS[nextId++],
-        title: '🔔 QLVB - Nhắc hạn báo cáo!',
-        body: `Có ${count} kỳ báo cáo cần theo dõi trong 30 ngày tới. Mở QLVB để kiểm tra.`,
+        title: '🔔 QLVB - PA02 - Nhắc hạn báo cáo!',
+        body: `Có ${count} kỳ báo cáo cần theo dõi trong 30 ngày tới. Mở QLVB - PA02 để kiểm tra.`,
         channelId: CHANNEL_ID,
         smallIcon: 'ic_stat_k02',
         iconColor: '#1E40AF',
@@ -611,5 +611,6 @@ export function useNotifications(reports: EnrichedReport[]) {
     setHasPrompted,
   };
 }
+
 
 

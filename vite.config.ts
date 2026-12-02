@@ -18,8 +18,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png', 'sw-notification.js'],
         manifest: {
           id: './',
-          name: 'QLVB — Quản lý văn bản',
-          short_name: 'QLVB',
+          name: 'QLVB - PA02 — Quản lý văn bản',
+          short_name: 'QLVB-PA02',
           description: 'Quản lý văn bản, theo dõi thời hạn báo cáo và đồng bộ',
           theme_color: '#1e40af',
           background_color: '#f8fafc',
@@ -98,3 +98,4 @@ export default defineConfig(() => {
     },
   };
 });
+

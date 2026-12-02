@@ -831,7 +831,7 @@ export async function getBackupFolderIds(token: string): Promise<string[]> {
     body: JSON.stringify({
       name: BACKUP_FOLDER_NAME,
       mimeType: 'application/vnd.google-apps.folder',
-      description: 'Thư mục tự động sao lưu dữ liệu Mobile QLVB Pro (.xlsx)',
+      description: 'Thư mục tự động sao lưu dữ liệu QLVB - PA02 (.xlsx)',
     }),
   });
 
@@ -873,7 +873,7 @@ export async function uploadExcelBackupToDrive(
     name: filename,
     parents: [folderId],
     mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    description: `Bản sao lưu dữ liệu QLVB tạo lúc ${now.toLocaleString('vi-VN')}`,
+    description: `Bản sao lưu dữ liệu QLVB - PA02 tạo lúc ${now.toLocaleString('vi-VN')}`,
   };
 
   const boundary = '-------314159265358979323846';
@@ -1000,4 +1000,5 @@ export async function downloadBackupFromDrive(
 
   return await res.arrayBuffer();
 }
+
 

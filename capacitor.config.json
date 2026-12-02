@@ -1,6 +1,6 @@
 {
   "appId": "com.k02.qlvbpro",
-  "appName": "QLVB",
+  "appName": "QLVB - PA02",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
@@ -19,3 +19,4 @@
     }
   }
 }
+

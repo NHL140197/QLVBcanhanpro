@@ -75,13 +75,13 @@ export const Header: React.FC<HeaderProps> = ({
                 onError={() => setImgError(true)}
               />
             ) : (
-              <span className="text-blue-900 font-black text-xs tracking-wider">QLVB</span>
+              <span className="text-blue-900 font-black text-[9px] tracking-tight">PA02</span>
             )}
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <h1 className="text-sm sm:text-base font-bold text-white tracking-tight leading-none whitespace-nowrap">
-                QLVB
+                QLVB - PA02
               </h1>
             </div>
             <div
@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
                 '🔔 Cảnh báo hạn báo cáo!',
                 unreadAlertsCount > 0
                   ? `Có ${unreadAlertsCount} kỳ báo cáo quá hạn hoặc đến hạn cần xử lý!`
-                  : 'Hệ thống QLVB: Đang theo dõi tiến độ báo cáo'
+                  : 'QLVB - PA02: Đang theo dõi tiến độ báo cáo'
               );
             }}
             className="relative min-w-[38px] min-h-[38px] p-2 rounded-lg bg-blue-800/70 hover:bg-blue-700/80 text-blue-100 transition active:scale-95 flex items-center justify-center"
@@ -184,3 +184,4 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
+

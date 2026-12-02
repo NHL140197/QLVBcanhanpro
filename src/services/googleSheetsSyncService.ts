@@ -78,7 +78,7 @@ const QUICK_BUNDLE_PREFIX = 'QLVB_SYNC_V1:';
 export const GSHEETS_STATUS_EVENT = 'qlvb-gsheets-status-updated';
 
 function detectDefaultDeviceLabel(): string {
-  if (typeof navigator === 'undefined') return 'Thiết bị QLVB';
+  if (typeof navigator === 'undefined') return 'Thiết bị QLVB - PA02';
   const ua = navigator.userAgent || '';
   if ((window as unknown as { AndroidBridge?: unknown }).AndroidBridge) return 'Android APK';
   if (/Android/i.test(ua)) return 'Android Mobile';
@@ -1040,7 +1040,7 @@ const SHEET_SCHEMAS = {
 function doGet() {
   return jsonOut_({
     ok: true,
-    service: 'QLVB Google Sheets Auto-Sync',
+    service: 'QLVB - PA02 Google Sheets Auto-Sync',
     message: 'Web App đang hoạt động. Sử dụng POST để đồng bộ.'
   });
 }
@@ -1246,3 +1246,4 @@ function jsonOut_(obj) {
 }
 `;
 }
+

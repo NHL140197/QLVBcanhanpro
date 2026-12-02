@@ -161,7 +161,7 @@ export const SyncTab: React.FC<SyncTabProps> = ({
     if (isPortal && !pwaOrigin) {
       const deepLink = generateApkDeepLink(false, tokenOverride, userOverride);
       if (deepLink) {
-        setDriveStatus('✓ Đã xác thực thành công! Đang mở lại ứng dụng QLVB...');
+        setDriveStatus('✓ Đã xác thực thành công! Đang mở lại ứng dụng QLVB - PA02...');
         setTimeout(() => {
           window.location.href = deepLink;
         }, 350);
@@ -709,7 +709,7 @@ export const SyncTab: React.FC<SyncTabProps> = ({
         onUpdateState(result.data);
         playSuccessChime();
         notifyAndroidNative(
-          'QLVB - Khôi phục thành công',
+          'QLVB - PA02 - Khôi phục thành công',
           `Đã nhập ${result.stats.documents} văn bản, ${result.stats.reports} báo cáo từ "${file.name}"`
         );
         setImportStatus({
@@ -749,7 +749,7 @@ export const SyncTab: React.FC<SyncTabProps> = ({
       markWeeklyBackupCompleted();
       playSuccessChime();
       notifyAndroidNative(
-        'QLVB - Xuất Excel thành công',
+        'QLVB - PA02 - Xuất Excel thành công',
         `Đã lưu: ${targetPath} (${count} văn bản)`
       );
       setImportStatus({
@@ -793,7 +793,7 @@ export const SyncTab: React.FC<SyncTabProps> = ({
 
       playSuccessChime();
       notifyAndroidNative(
-        'QLVB - Sao lưu JSON thành công',
+        'QLVB - PA02 - Sao lưu JSON thành công',
         `Đã lưu: ${targetPath}`
       );
       setImportStatus({
@@ -847,7 +847,7 @@ export const SyncTab: React.FC<SyncTabProps> = ({
             message: `Đã khôi phục dữ liệu từ file sao lưu JSON! (${normalizedState.documents.length} văn bản, ${normalizedState.reports.length} kỳ báo cáo)`,
           });
         } else {
-          setImportStatus({ type: 'error', message: 'Tệp JSON không đúng cấu trúc QLVB.' });
+          setImportStatus({ type: 'error', message: 'Tệp JSON không đúng cấu trúc QLVB - PA02.' });
         }
       } catch (err: any) {
         setImportStatus({ type: 'error', message: `Lỗi đọc file JSON: ${err.message}` });

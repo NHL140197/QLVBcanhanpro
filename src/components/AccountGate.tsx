@@ -91,7 +91,7 @@ function AccountSignIn() {
           <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-800">
             <ShieldCheck className="h-4 w-4" /> Quản lý văn bản & báo cáo
           </div>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900">QLVB</h1>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900">QLVB - PA02</h1>
           <p className="mt-2 max-w-xs text-sm leading-6 text-slate-500">
             Tạo tài khoản ngay trên thiết bị để quản lý dữ liệu riêng của bạn.
           </p>
@@ -195,11 +195,11 @@ function AccountSignIn() {
           <div className="flex items-start gap-2.5">
             <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-blue-800" />
             <div className="text-[11px] leading-5">
-              <p className="font-bold">Dùng QLVB trên điện thoại</p>
+              <p className="font-bold">Dùng QLVB - PA02 trên điện thoại</p>
               {isInstalled ? (
-                <p className="mt-0.5">QLVB đã được thêm vào màn hình chính của thiết bị này.</p>
+                <p className="mt-0.5">QLVB - PA02 đã được thêm vào màn hình chính của thiết bị này.</p>
               ) : isInstallable ? (
-                <button type="button" onClick={() => void install()} className="mt-1 min-h-9 rounded-lg bg-blue-900 px-3 font-bold text-white">Cài đặt QLVB</button>
+                <button type="button" onClick={() => void install()} className="mt-1 min-h-9 rounded-lg bg-blue-900 px-3 font-bold text-white">Cài đặt QLVB - PA02</button>
               ) : (
                 <p className="mt-0.5">
                   {isIOS
