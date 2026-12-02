@@ -8,7 +8,6 @@ import {
   Database,
   FileDown,
   FileUp,
-  RotateCcw,
 } from 'lucide-react';
 
 interface ImportStatusState {
@@ -31,7 +30,6 @@ interface LocalBackupSectionProps {
   onPickPcQlvbFolder: () => void;
   onExportJSON: () => void;
   onJSONUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  onResetSampleData: () => void;
 }
 
 export const LocalBackupSection: React.FC<LocalBackupSectionProps> = ({
@@ -49,7 +47,6 @@ export const LocalBackupSection: React.FC<LocalBackupSectionProps> = ({
   onPickPcQlvbFolder,
   onExportJSON,
   onJSONUpload,
-  onResetSampleData,
 }) => {
   const showPcDirectoryButton =
     typeof window !== 'undefined' &&
@@ -212,19 +209,6 @@ export const LocalBackupSection: React.FC<LocalBackupSectionProps> = ({
             </div>
           </button>
 
-          {/* Reset to sample */}
-          <button
-            onClick={onResetSampleData}
-            className="p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 text-left space-y-1 transition active:scale-98"
-          >
-            <div className="flex items-center gap-1.5 font-bold text-slate-800 text-xs">
-              <RotateCcw className="w-4 h-4 text-amber-600" />
-              <span>Nạp dữ liệu mẫu</span>
-            </div>
-            <div className="text-[11px] text-slate-500">
-              Mẫu TEST văn bản hành chính
-            </div>
-          </button>
         </div>
 
         {importStatus.type && (
@@ -276,3 +260,4 @@ export const LocalBackupSection: React.FC<LocalBackupSectionProps> = ({
     </>
   );
 };
+

@@ -4,7 +4,6 @@ import {
   ReportHistory,
   DocumentType,
   WorkField,
-  DocumentField,
   DocumentAmendment,
   ResultAudit,
   DocumentChangeLog,
@@ -12,7 +11,7 @@ import {
   EnrichedDocument,
   AppDataState,
 } from '../types';
-import { generateDueDates, getReportDisplay, toLocalIsoDate } from '../utils/dateUtils';
+import { generateDueDates, getReportDisplay } from '../utils/dateUtils';
 import { showToast } from '../components/AppFeedback';
 import { accountStorageKey } from './accountScopedStorage';
 
@@ -50,244 +49,49 @@ export const DEFAULT_WORK_FIELDS: WorkField[] = [
 ];
 
 /**
- * Generate rich, realistic initial administrative documents for QLVB Document Manager
+ * Start each local account with an empty workspace and standard catalogs.
  */
 export function generateInitialData(): AppDataState {
-  const today = new Date();
-  const currentYear = today.getFullYear();
-  const currentMonth = today.getMonth() + 1;
-
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const dStr = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
-
-  const docs: Document[] = [
-    {
-      id: 'doc-001',
-      issued: dStr(currentYear, 1, 15),
-      number: '18/KH-CAT-TM',
-      symbol: 'KH-CAT-TM',
-      agency: 'Công an tỉnh - Phòng Tham mưu',
-      summary: 'Kế hoạch công tác trọng tâm năm và chế độ thông tin báo cáo định kỳ công tác tham mưu',
-      notes: 'Báo cáo định kỳ trước ngày 20 hàng tháng về Văn phòng',
-      attachment: 'D:/QLVB/Ke_hoach_18_CAT_TM.pdf',
-      updated: new Date().toISOString(),
-      security_level: 'Thường',
-      type_id: 10, // Kế hoạch
-      effect_status: 'Còn hiệu lực',
-      expiry_date: null,
-      amendment_text: '',
-    },
-    {
-      id: 'doc-002',
-      issued: dStr(currentYear, 2, 10),
-      number: '45/CV-BCA-V01',
-      symbol: 'CV-BCA-V01',
-      agency: 'Bộ Công an - V01',
-      summary: 'Công văn chỉ đạo về tăng cường công tác phòng chống tội phạm công nghệ cao và bảo vệ an ninh mạng',
-      notes: 'Báo cáo sơ kết 6 tháng và tổng kết năm gửi về Cục',
-      attachment: 'D:/QLVB/CV_45_BCA.docx',
-      updated: new Date().toISOString(),
-      security_level: 'Mật',
-      type_id: 9, // Công văn
-      effect_status: 'Còn hiệu lực',
-      expiry_date: null,
-      amendment_text: '',
-    },
-    {
-      id: 'doc-003',
-      issued: dStr(currentYear, 3, 5),
-      number: '120/QĐ-UBND',
-      symbol: 'QĐ-UBND',
-      agency: 'Ủy ban nhân dân tỉnh',
-      summary: 'Quyết định ban hành Quy chế phối hợp liên ngành bảo đảm trật tự an toàn giao thông trên địa bàn tỉnh',
-      notes: 'Báo cáo quý gửi về Ban An toàn giao thông tỉnh',
-      attachment: 'D:/QLVB/QD_120_UBND.pdf',
-      updated: new Date().toISOString(),
-      security_level: 'Thường',
-      type_id: 5, // Quyết định
-      effect_status: 'Còn hiệu lực',
-      expiry_date: null,
-      amendment_text: '',
-    },
-    {
-      id: 'doc-004',
-      issued: dStr(currentYear, 4, 1),
-      number: '08/HD-CAT-PX01',
-      symbol: 'HD-CAT-PX01',
-      agency: 'Công an tỉnh - Phòng Tổ chức cán bộ',
-      summary: 'Hướng dẫn đánh giá, phân loại cán bộ, chiến sĩ và bình xét thi đua khen thưởng định kỳ',
-      notes: 'Báo cáo sơ kết thi đua đợt 1 và tổng kết cuối năm',
-      attachment: 'D:/QLVB/Huong_dan_08_TCCB.pdf',
-      updated: new Date().toISOString(),
-      security_level: 'Thường',
-      type_id: 11, // Hướng dẫn
-      effect_status: 'Còn hiệu lực',
-      expiry_date: null,
-      amendment_text: '',
-    },
-    {
-      id: 'doc-005',
-      issued: dStr(currentYear - 1, 11, 20),
-      number: '02/CT-TU',
-      symbol: 'CT-TU',
-      agency: 'Tỉnh ủy',
-      summary: 'Chỉ thị về nâng cao hiệu lực, hiệu quả công tác tiếp công dân, giải quyết khiếu nại, tố cáo',
-      notes: 'Báo cáo định kỳ ngày 25 hàng tháng gửi Thường trực Tỉnh ủy',
-      attachment: 'D:/QLVB/Chi_thi_02_Tinh_uy.pdf',
-      updated: new Date().toISOString(),
-      security_level: 'Thường',
-      type_id: 8, // Chỉ thị
-      effect_status: 'Còn hiệu lực',
-      expiry_date: null,
-      amendment_text: '',
-    },
-  ];
-
-  const schedules: Schedule[] = [
-    // doc-001 schedules
-    {
-      id: 'sch-001-1',
-      document_id: 'doc-001',
-      kind: 'Định kỳ 1',
-      start_date: dStr(currentYear, 1, 15),
-      day_of_month: 20,
-      repeat_rule: 'Hằng tháng',
-      precision: 'day',
-    },
-    {
-      id: 'sch-001-2',
-      document_id: 'doc-001',
-      kind: 'Tổng kết',
-      start_date: dStr(currentYear, 12, 15),
-      day_of_month: null,
-      repeat_rule: 'Không lặp',
-      precision: 'day',
-    },
-    // doc-002 schedules
-    {
-      id: 'sch-002-1',
-      document_id: 'doc-002',
-      kind: 'Sắp tới',
-      // Due in 3 days from today for immediate demonstration
-      start_date: toLocalIsoDate(new Date(today.getTime() + 3 * 24 * 60 * 60 * 1000)),
-      day_of_month: null,
-      repeat_rule: 'Không lặp',
-      precision: 'day',
-    },
-    {
-      id: 'sch-002-2',
-      document_id: 'doc-002',
-      kind: 'Sơ kết',
-      start_date: dStr(currentYear, 6, 25),
-      day_of_month: null,
-      repeat_rule: 'Không lặp',
-      precision: 'day',
-    },
-    // doc-003 schedules
-    {
-      id: 'sch-003-1',
-      document_id: 'doc-003',
-      kind: 'Định kỳ 1',
-      start_date: dStr(currentYear, 3, 5),
-      day_of_month: 15,
-      repeat_rule: 'Hằng năm',
-      precision: 'day',
-    },
-    // doc-004 schedules
-    {
-      id: 'sch-004-1',
-      document_id: 'doc-004',
-      kind: 'Sơ kết',
-      start_date: dStr(currentYear, 7, 10),
-      day_of_month: null,
-      repeat_rule: 'Không lặp',
-      precision: 'day',
-    },
-    // doc-005 schedules
-    {
-      id: 'sch-005-1',
-      document_id: 'doc-005',
-      kind: 'Định kỳ 1',
-      start_date: dStr(currentYear - 1, 12, 1),
-      day_of_month: 25,
-      repeat_rule: 'Hằng tháng',
-      precision: 'day',
-    },
-  ];
-
-  // Document Fields mapping
-  const docFields: DocumentField[] = [
-    { document_id: 'doc-001', field_id: 4 }, // Tham mưu
-    { document_id: 'doc-002', field_id: 4 },
-    { document_id: 'doc-003', field_id: 4 },
-    { document_id: 'doc-004', field_id: 1 }, // Thi đua
-    { document_id: 'doc-004', field_id: 2 }, // Tổ chức cán bộ
-    { document_id: 'doc-005', field_id: 4 },
-  ];
-
-  // Generate Report History records
-  const reports: ReportHistory[] = [];
-  let reportCounter = 1;
-
-  const todayIso = toLocalIsoDate(today);
-  for (const s of schedules) {
-    const dates = generateDueDates(s, today);
-    for (const d of dates) {
-      const isPast = d < todayIso;
-      const isCompleted = isPast && Math.random() > 0.4; // Some completed, some overdue
-
-      reports.push({
-        id: `rep-${String(reportCounter++).padStart(4, '0')}`,
-        schedule_id: s.id,
-        due_date: d,
-        completed_date: isCompleted ? d : null,
-        notes: isCompleted ? 'Đã hoàn thành đúng hạn và gửi đơn vị nhận.' : '',
-        result_symbol: isCompleted ? `BC-KQ-${d.slice(5, 7)}` : '',
-        result_attachment: '',
-        result_notes: isCompleted ? 'Báo cáo đã gửi qua hệ thống Voffice' : '',
-        result_updated: isCompleted ? new Date().toISOString() : '',
-      });
-    }
-  }
-
-  // Ensure there is at least one overdue report and one due today/tomorrow for testing
-  const overdueDueDate = toLocalIsoDate(new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000));
-  const urgentDueDate = toLocalIsoDate(new Date(today.getTime() + 1 * 24 * 60 * 60 * 1000));
-
-  reports.push({
-    id: `rep-overdue-sample`,
-    schedule_id: 'sch-001-1',
-    due_date: overdueDueDate,
-    completed_date: null,
-    notes: 'Kỳ báo cáo công tác tham mưu tháng cần xử lý gấp',
-    result_symbol: '',
-    result_attachment: '',
-    result_notes: '',
-    result_updated: '',
-  });
-
-  reports.push({
-    id: `rep-urgent-sample`,
-    schedule_id: 'sch-005-1',
-    due_date: urgentDueDate,
-    completed_date: null,
-    notes: 'Báo cáo khiếu nại tố cáo gửi Thường trực',
-    result_symbol: '',
-    result_attachment: '',
-    result_notes: '',
-    result_updated: '',
-  });
-
   return {
-    documents: docs,
-    schedules,
-    reports,
-    documentTypes: DEFAULT_DOCUMENT_TYPES,
-    workFields: DEFAULT_WORK_FIELDS,
-    documentFields: docFields,
+    documents: [],
+    schedules: [],
+    reports: [],
+    documentTypes: DEFAULT_DOCUMENT_TYPES.map((item) => ({ ...item })),
+    workFields: DEFAULT_WORK_FIELDS.map((item) => ({ ...item })),
+    documentFields: [],
     documentAmendments: [],
     resultAudits: [],
     changeLogs: [],
+  };
+}
+
+function removeSeededTestDocuments(state: AppDataState): AppDataState {
+  const seededDocumentIds = new Set(['doc-001', 'doc-002', 'doc-003', 'doc-004', 'doc-005']);
+  const removedDocumentIds = new Set(
+    (Array.isArray(state.documents) ? state.documents : [])
+      .filter((document) => seededDocumentIds.has(document.id))
+      .map((document) => document.id),
+  );
+  if (!removedDocumentIds.size) return state;
+
+  const schedules = Array.isArray(state.schedules) ? state.schedules : [];
+  const reports = Array.isArray(state.reports) ? state.reports : [];
+  const removedScheduleIds = new Set(
+    schedules.filter((schedule) => removedDocumentIds.has(schedule.document_id)).map((schedule) => schedule.id),
+  );
+  const removedReportIds = new Set(
+    reports.filter((report) => removedScheduleIds.has(report.schedule_id)).map((report) => report.id),
+  );
+
+  return {
+    ...state,
+    documents: state.documents.filter((document) => !removedDocumentIds.has(document.id)),
+    schedules: schedules.filter((schedule) => !removedScheduleIds.has(schedule.id)),
+    reports: reports.filter((report) => !removedScheduleIds.has(report.schedule_id)),
+    documentFields: (state.documentFields || []).filter((item) => !removedDocumentIds.has(item.document_id)),
+    documentAmendments: (state.documentAmendments || []).filter((item) => !removedDocumentIds.has(item.document_id)),
+    resultAudits: (state.resultAudits || []).filter((item) => !removedReportIds.has(item.report_id)),
+    changeLogs: (state.changeLogs || []).filter((item) => !removedDocumentIds.has(item.document_id)),
   };
 }
 
@@ -300,7 +104,8 @@ export function loadAppData(): AppDataState {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.documents)) {
-        const synced = ensureSchedulesAndReports(parsed);
+        const cleaned = removeSeededTestDocuments(parsed);
+        const synced = ensureSchedulesAndReports(cleaned);
         saveAppData(synced);
         return synced;
       }
@@ -515,3 +320,4 @@ export function getEnrichedDocuments(state: AppDataState): EnrichedDocument[] {
     };
   });
 }
+

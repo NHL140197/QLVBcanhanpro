@@ -36,8 +36,9 @@ npm run build
 
 ## Dùng trên điện thoại
 
-QLVB là PWA cài trên điện thoại từ `https://nhl140197.github.io/QLVBcanhanpro/`: Chrome Android chọn **Cài đặt ứng dụng/Thêm vào màn hình chính**; Safari iPhone chọn **Chia sẻ → Thêm vào màn hình chính**. Mở ứng dụng khi có mạng lần đầu và đăng nhập để lưu phiên. App shell, OCR tiếng Việt và dữ liệu nhập trên máy được lưu cục bộ; AI trực tuyến và đồng bộ Google cần mạng.
+QLVB là PWA cài trên điện thoại từ `https://nhl140197.github.io/QLVBcanhanpro/`: Chrome Android chọn **Cài đặt ứng dụng/Thêm vào màn hình chính**; Safari iPhone chọn **Chia sẻ → Thêm vào màn hình chính**. Tài khoản được tạo trên thiết bị bằng tên đăng nhập và mật khẩu, không cần Gmail. Sau khi cài ứng dụng lần đầu, có thể tạo tài khoản và làm việc ngoại tuyến. Tài khoản và dữ liệu lưu riêng theo thiết bị; AI trực tuyến và đồng bộ Google cần mạng.
 
 ## Biểu trưng
 
 Biểu trưng được lấy từ [Cổng thông tin điện tử xã Cảnh Vinh, tỉnh Gia Lai](https://canhvinh.gialai.gov.vn/danh-muc-phai-tren/van-ban-chi-dao-dieu-hanh/quyet-dinh-cong-bo-danh-muc-thu-tuc-hanh-chinh-duoc-sua-doi-bo-sung-theo-phuong-an-cat-giam-thoi-gian-giai-quyet-chi-phi.html) và được dùng trong header, màn hình đăng nhập, splash screen và icon cài đặt.
+

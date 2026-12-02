@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { showConfirm, showToast } from './AppFeedback';
+import { showToast } from './AppFeedback';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { DriveBackupCard } from './sync/DriveBackupCard';
 import { DriveRestoreModal } from './sync/DriveRestoreModal';
@@ -12,7 +12,6 @@ import {
   importFromExcel,
   importFromExcelBuffer,
 } from '../utils/excelSync';
-import { generateInitialData } from '../services/storageService';
 import { playSuccessChime, playAlertChime, notifyAndroidNative } from '../utils/soundUtils';
 import { markWeeklyBackupCompleted } from '../hooks/useNotifications';
 import {
@@ -812,28 +811,6 @@ export const SyncTab: React.FC<SyncTabProps> = ({
     }
   };
 
-  const handleResetSampleData = async () => {
-    const confirmed = await showConfirm({
-      title: 'Đặt lại dữ liệu mẫu',
-      message:
-        'Bạn có chắc chắn muốn đặt lại dữ liệu mẫu ban đầu? Toàn bộ dữ liệu hiện tại sẽ được thay thế bằng danh mục mẫu.',
-      confirmText: 'Đặt lại',
-      cancelText: 'Hủy',
-      danger: true,
-    });
-    if (confirmed) {
-      const initial = generateInitialData();
-      onUpdateState(initial);
-      playSuccessChime();
-      notifyAndroidNative('QLVB', 'Đã đặt lại dữ liệu mẫu QLVB ban đầu');
-      showToast('Đã đặt lại dữ liệu mẫu QLVB ban đầu thành công.', 'success');
-      setImportStatus({
-        type: 'success',
-        message: 'Đã đặt lại dữ liệu mẫu QLVB ban đầu thành công!',
-      });
-    }
-  };
-
   const handleJSONUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -1079,8 +1056,8 @@ export const SyncTab: React.FC<SyncTabProps> = ({
         onPickPcQlvbFolder={handlePickPcQlvbFolder}
         onExportJSON={handleExportJSON}
         onJSONUpload={handleJSONUpload}
-        onResetSampleData={handleResetSampleData}
       />
     </div>
   );
 };
+
