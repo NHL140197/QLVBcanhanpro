@@ -162,6 +162,9 @@ export const Header: React.FC<HeaderProps> = ({
             {accountMenuOpen && (
               <div className="absolute right-0 top-11 z-50 w-64 rounded-xl border border-slate-200 bg-white p-3 text-slate-800 shadow-xl">
                 <p className="break-all px-1 pb-2 text-xs font-semibold text-slate-600">{accountEmail}</p>
+                <p className="border-t border-slate-100 px-1 pt-2 pb-1 text-[11px] leading-4 text-slate-500">
+                  Tác giả: Nguyễn Hữu Lợi – Phòng PA02, Công an tỉnh Nghệ An
+                </p>
                 <button
                   type="button"
                   onClick={() => { setAccountMenuOpen(false); onOpenInstallGuide(); }}
