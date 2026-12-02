@@ -19,6 +19,39 @@ export const WEEKLY_BACKUP_HOURS = [10, 15] as const; // 10:00 sáng & 15:00 chi
 const WEEKLY_BACKUP_SCHEDULE_IDS = [920200, 920201, 920202, 920203];
 const LAST_BACKUP_STORAGE_KEY = 'k02_last_backup_at';
 const BACKUP_UPDATED_EVENT = 'k02-backup-timestamp-updated';
+const REMINDER_PREFERENCES_KEY = 'k02_reminder_preferences';
+const DEFAULT_REMINDER_PREFERENCES: ReminderPreferences = {
+  days: [0, 1, 2, 3, 4, 5, 6],
+  times: ['09:00', '14:00'],
+};
+
+export interface ReminderPreferences {
+  /** JavaScript weekday values: Sunday = 0 through Saturday = 6. */
+  days: number[];
+  /** Two daily reminder times in 24-hour HH:mm format. */
+  times: [string, string];
+};
+
+function readReminderPreferences(): ReminderPreferences {
+  if (typeof window === 'undefined') return DEFAULT_REMINDER_PREFERENCES;
+  try {
+    const raw = localStorage.getItem(accountStorageKey(REMINDER_PREFERENCES_KEY));
+    if (!raw) return DEFAULT_REMINDER_PREFERENCES;
+    const value = JSON.parse(raw) as Partial<ReminderPreferences>;
+    const days = Array.isArray(value.days)
+      ? [...new Set(value.days.filter((day): day is number => Number.isInteger(day) && day >= 0 && day <= 6))]
+      : DEFAULT_REMINDER_PREFERENCES.days;
+    const times = Array.isArray(value.times)
+      ? value.times.filter((time): time is string => typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time)).slice(0, 2)
+      : [];
+    return {
+      days: days.length ? days : DEFAULT_REMINDER_PREFERENCES.days,
+      times: [times[0] ?? DEFAULT_REMINDER_PREFERENCES.times[0], times[1] ?? DEFAULT_REMINDER_PREFERENCES.times[1]],
+    };
+  } catch {
+    return DEFAULT_REMINDER_PREFERENCES;
+  }
+};
 
 const dateLocal = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -292,7 +325,7 @@ export async function sendSystemPushNotification(
   return showWebOrPwaStatusNotification(title, body);
 }
 
-async function updateNativeSchedules(reports: EnrichedReport[]): Promise<void> {
+async function updateNativeSchedules(reports: EnrichedReport[], preferences: ReminderPreferences): Promise<void> {
   if (!NATIVE) return;
   await ensureAndroidChannel();
   const permission = await LocalNotifications.checkPermissions();
@@ -318,10 +351,13 @@ async function updateNativeSchedules(reports: EnrichedReport[]): Promise<void> {
   }> = [];
   let nextId = 0;
 
-  // 1. Schedule a rolling 7-day window at 09:00 and 14:00 for report deadlines
+  // 1. Schedule a rolling 7-day window using the user's selected days and times.
   for (let day = 0; day < 7; day++) {
-    for (const hour of [9, 14]) {
-      const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, hour, 0, 0);
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day);
+    if (!preferences.days.includes(date.getDay())) continue;
+    for (const time of new Set(preferences.times)) {
+      const [hour, minute] = time.split(':').map(Number);
+      const at = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour, minute, 0);
       if (at <= now) continue;
       const threshold = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 30);
       const deadline = dateLocal(threshold);
@@ -361,6 +397,7 @@ async function updateNativeSchedules(reports: EnrichedReport[]): Promise<void> {
 }
 
 export function useNotifications(reports: EnrichedReport[]) {
+  const [reminderPreferences, setReminderPreferences] = useState<ReminderPreferences>(() => readReminderPreferences());
   const [permission, setPermission] = useState<NotificationPermission>(() => {
     if (isStandaloneBridge()) return 'granted';
     if (!NATIVE && typeof window !== 'undefined' && 'Notification' in window) {
@@ -380,6 +417,21 @@ export function useNotifications(reports: EnrichedReport[]) {
   const dismissScheduledBackupReminder = useCallback(() => {
     setDismissedSlotKey(weeklyBackupCycleKey);
   }, [weeklyBackupCycleKey]);
+
+  const updateReminderPreferences = useCallback((next: ReminderPreferences) => {
+    const safeDays = [...new Set(next.days.filter((day) => Number.isInteger(day) && day >= 0 && day <= 6))];
+    const safeTimes = next.times.map((time) => /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : '09:00') as [string, string];
+    const safe = {
+      days: safeDays.length ? safeDays : DEFAULT_REMINDER_PREFERENCES.days,
+      times: safeTimes,
+    };
+    setReminderPreferences(safe);
+    try {
+      localStorage.setItem(accountStorageKey(REMINDER_PREFERENCES_KEY), JSON.stringify(safe));
+    } catch (error) {
+      console.warn('Unable to store reminder preferences:', error);
+    }
+  }, []);
 
   useEffect(() => {
     const handleBackupUpdate = () => {
@@ -448,7 +500,7 @@ export function useNotifications(reports: EnrichedReport[]) {
               : 'Thông báo hạn báo cáo và nhắc sao lưu 10:00 & 15:00 Thứ 2 đã được kích hoạt.',
             false
           );
-          await updateNativeSchedules(reports);
+          await updateNativeSchedules(reports, reminderPreferences);
         }
         return granted;
       }
@@ -471,7 +523,7 @@ export function useNotifications(reports: EnrichedReport[]) {
       console.warn('K02 notification permission error:', error);
       return false;
     }
-  }, [reports, alertReports.length, overdueCount]);
+  }, [reports, alertReports.length, overdueCount, reminderPreferences]);
 
   // Initialize channel & check permission on Android Native startup (auto-request if 'prompt')
   useEffect(() => {
@@ -517,10 +569,10 @@ export function useNotifications(reports: EnrichedReport[]) {
 
   useEffect(() => {
     if (!NATIVE || permission !== 'granted') return;
-    updateNativeSchedules(reports).catch((e) => console.warn('K02 schedule failed:', e));
-  }, [reports, permission, today]);
+    updateNativeSchedules(reports, reminderPreferences).catch((e) => console.warn('K02 schedule failed:', e));
+  }, [reports, permission, today, reminderPreferences]);
 
-  // Browser/PWA/WebView periodic check at 09:00 and 14:00 + Monday 10:00 & 15:00 weekly backup reminder
+  // Browser/PWA/WebView periodic checks use the user's selected days and times.
   useEffect(() => {
     const check = () => {
       const now = new Date();
@@ -568,7 +620,7 @@ export function useNotifications(reports: EnrichedReport[]) {
       }
 
       if (NATIVE) return;
-      if (slot !== '09:00' && slot !== '14:00') return;
+      if (!reminderPreferences.days.includes(now.getDay()) || !reminderPreferences.times.includes(slot)) return;
       const key = accountStorageKey(`k02_alert_slot_${currentDate}_${slot}`);
       let alreadyPushedSlot = false;
       try {
@@ -594,7 +646,7 @@ export function useNotifications(reports: EnrichedReport[]) {
     check();
     const interval = setInterval(check, 30000);
     return () => clearInterval(interval);
-  }, [alertReports, overdueCount]);
+  }, [alertReports, overdueCount, reminderPreferences]);
 
   return {
     alertReports,
@@ -605,6 +657,8 @@ export function useNotifications(reports: EnrichedReport[]) {
     weeklyBackupCycleKey,
     dismissScheduledBackupReminder,
     permission,
+    reminderPreferences,
+    updateReminderPreferences,
     requestPermission,
     sendSystemPushNotification,
     hasPrompted,
