@@ -292,6 +292,8 @@ export default function App({ accountUser, onSignOut }: AppProps) {
     isBackupReminderDue,
     dismissScheduledBackupReminder,
     permission,
+    reminderPreferences,
+    updateReminderPreferences,
     requestPermission,
   } = useNotifications(enrichedReports);
 
@@ -710,6 +712,8 @@ export default function App({ accountUser, onSignOut }: AppProps) {
         onClose={() => setIsNotificationModalOpen(false)}
         alertReports={alertReports}
         permission={permission}
+        reminderPreferences={reminderPreferences}
+        onReminderPreferencesChange={updateReminderPreferences}
         onRequestPermission={requestPermission}
         onGoToDashboard={() => setCurrentTab('dashboard')}
         onOpenReportResult={handleOpenReportResult}
