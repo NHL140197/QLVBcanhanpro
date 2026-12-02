@@ -2,7 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { X, Bell, ArrowRight, ShieldCheck, Volume2 } from 'lucide-react';
 import { EnrichedReport } from '../types';
 import { playAlertChime } from '../utils/soundUtils';
-import { sendSystemPushNotification } from '../hooks/useNotifications';
+import { sendSystemPushNotification, type ReminderPreferences } from '../hooks/useNotifications';
+
+const WEEKDAY_OPTIONS = [
+  { label: 'CN', fullLabel: 'Chủ nhật', value: 0 },
+  { label: 'T2', fullLabel: 'Thứ 2', value: 1 },
+  { label: 'T3', fullLabel: 'Thứ 3', value: 2 },
+  { label: 'T4', fullLabel: 'Thứ 4', value: 3 },
+  { label: 'T5', fullLabel: 'Thứ 5', value: 4 },
+  { label: 'T6', fullLabel: 'Thứ 6', value: 5 },
+  { label: 'T7', fullLabel: 'Thứ 7', value: 6 },
+] as const;
 
 interface NotificationModalProps {
   isOpen: boolean;
@@ -12,6 +22,8 @@ interface NotificationModalProps {
   onRequestPermission: () => Promise<boolean>;
   onGoToDashboard: () => void;
   onOpenReportResult: (reportId: string) => void;
+  reminderPreferences: ReminderPreferences;
+  onReminderPreferencesChange: (preferences: ReminderPreferences) => void;
 }
 
 export const NotificationModal: React.FC<NotificationModalProps> = ({
@@ -22,9 +34,12 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
   onRequestPermission,
   onGoToDashboard,
   onOpenReportResult,
+  reminderPreferences,
+  onReminderPreferencesChange,
 }) => {
   const [hasRung, setHasRung] = useState(false);
   const [pushError, setPushError] = useState<string | null>(null);
+  const [showReminderSettings, setShowReminderSettings] = useState(false);
 
   useEffect(() => {
     if (isOpen && alertReports.length > 0) {
@@ -103,10 +118,56 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
           </div>
         ) : (
           <div className="bg-emerald-50/80 px-3.5 py-1.5 border-b border-emerald-200 flex items-center justify-between text-[11px] text-emerald-800 font-medium">
-            <span>✓ Đã bật thông báo (Báo cáo 09:00, 14:00 • Sao lưu 10:00, 15:00 Thứ 2)</span>
+            <span>✓ Đã bật thông báo nhắc hạn báo cáo</span>
           </div>
         )}
 
+        <div className="border-b border-slate-200 bg-white px-3.5 py-2.5">
+          <button type="button" aria-expanded={showReminderSettings} onClick={() => setShowReminderSettings((open) => !open)} className="flex min-h-9 w-full items-center justify-between text-left text-xs font-bold text-blue-900">
+            <span>⚙️ Cài đặt ngày, giờ nhắc</span>
+            <span>{showReminderSettings ? 'Ẩn' : 'Chỉnh sửa'}</span>
+          </button>
+          {showReminderSettings && (
+            <div className="space-y-3 pt-2">
+              <div>
+                <p className="mb-1.5 text-[11px] font-semibold text-slate-600">Ngày nhắc hạn báo cáo</p>
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Chọn ngày nhắc">
+                  {WEEKDAY_OPTIONS.map(({ label, fullLabel, value: weekday }) => {
+                    const selected = reminderPreferences.days.includes(weekday);
+                    return (
+                      <button key={weekday} type="button" aria-pressed={selected} aria-label={fullLabel} disabled={selected && reminderPreferences.days.length === 1}
+                        onClick={() => {
+                          const days = selected ? reminderPreferences.days.filter((item) => item !== weekday) : [...reminderPreferences.days, weekday];
+                          onReminderPreferencesChange({ ...reminderPreferences, days });
+                        }}
+                        className={selected ? "min-h-8 min-w-9 rounded-lg border border-blue-800 bg-blue-800 px-2 text-[11px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-60" : "min-h-8 min-w-9 rounded-lg border border-slate-300 bg-white px-2 text-[11px] font-bold text-slate-600"}
+                      >{label}</button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div>
+                <p className="mb-1.5 text-[11px] font-semibold text-slate-600">Giờ nhắc (24 giờ)</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {reminderPreferences.times.map((time, index) => (
+                    <label key={index} className="text-[10px] font-medium text-slate-500">
+                      Lần {index + 1}
+                      <input type="time" value={time} aria-label={`Giờ nhắc lần ${index + 1}`}
+                        onChange={(event) => {
+                          const times = [...reminderPreferences.times] as [string, string];
+                          times[index] = event.target.value;
+                          onReminderPreferencesChange({ ...reminderPreferences, times });
+                        }}
+                        className="mt-1 min-h-9 w-full rounded-lg border border-slate-300 bg-slate-50 px-2 text-sm text-slate-800"
+                      />
+                    </label>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-[10px] leading-4 text-slate-500">Thiết lập chỉ áp dụng cho tài khoản và thiết bị này. Nhắc sao lưu vẫn vào Thứ 2 lúc 10:00 và 15:00.</p>
+              </div>
+            </div>
+          )}
+        </div>
         {pushError && (
           <div className="bg-red-50 px-3.5 py-2 border-b border-red-200 text-[11px] text-red-700 font-medium">
             ⚠️ {pushError}
