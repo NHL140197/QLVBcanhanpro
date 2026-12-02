@@ -211,6 +211,9 @@ function AccountSignIn() {
             </div>
           </div>
         </div>
+        <p className="mt-5 text-center text-[11px] leading-5 text-slate-500">
+          Tác giả: Nguyễn Hữu Lợi – Phòng PA02, Công an tỉnh Nghệ An
+        </p>
       </section>
     </main>
   );
