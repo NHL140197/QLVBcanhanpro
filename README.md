@@ -34,5 +34,5 @@ QLVB - PA02 là PWA cài trên điện thoại từ `https://nhl140197.github.io
 
 ## Biểu trưng
 
-Biểu trưng được lấy từ [Cổng thông tin điện tử xã Cảnh Vinh, tỉnh Gia Lai](https://canhvinh.gialai.gov.vn/danh-muc-phai-tren/van-ban-chi-dao-dieu-hanh/quyet-dinh-cong-bo-danh-muc-thu-tuc-hanh-chinh-duoc-sua-doi-bo-sung-theo-phuong-an-cat-giam-thoi-gian-giai-quyet-chi-phi.html) và được dùng trong header, màn hình đăng nhập, splash screen và icon cài đặt.
+Biểu trưng được lấy từ internet và được dùng trong header, màn hình đăng nhập, splash screen và icon cài đặt.
 
