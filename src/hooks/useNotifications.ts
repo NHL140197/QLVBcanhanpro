@@ -657,6 +657,7 @@ export function useNotifications(reports: EnrichedReport[]) {
     weeklyBackupCycleKey,
     dismissScheduledBackupReminder,
     permission,
+    canScheduleWhenClosed: NATIVE,
     reminderPreferences,
     updateReminderPreferences,
     requestPermission,

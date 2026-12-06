@@ -292,6 +292,7 @@ export default function App({ accountUser, onSignOut }: AppProps) {
     isBackupReminderDue,
     dismissScheduledBackupReminder,
     permission,
+    canScheduleWhenClosed,
     reminderPreferences,
     updateReminderPreferences,
     requestPermission,
@@ -712,6 +713,7 @@ export default function App({ accountUser, onSignOut }: AppProps) {
         onClose={() => setIsNotificationModalOpen(false)}
         alertReports={alertReports}
         permission={permission}
+        canScheduleWhenClosed={canScheduleWhenClosed}
         reminderPreferences={reminderPreferences}
         onReminderPreferencesChange={updateReminderPreferences}
         onRequestPermission={requestPermission}

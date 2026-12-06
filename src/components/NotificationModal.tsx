@@ -19,6 +19,7 @@ interface NotificationModalProps {
   onClose: () => void;
   alertReports: EnrichedReport[];
   permission: NotificationPermission;
+  canScheduleWhenClosed: boolean;
   onRequestPermission: () => Promise<boolean>;
   onGoToDashboard: () => void;
   onOpenReportResult: (reportId: string) => void;
@@ -31,6 +32,7 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
   onClose,
   alertReports,
   permission,
+  canScheduleWhenClosed,
   onRequestPermission,
   onGoToDashboard,
   onOpenReportResult,
@@ -164,6 +166,11 @@ export const NotificationModal: React.FC<NotificationModalProps> = ({
                   ))}
                 </div>
                 <p className="mt-1.5 text-[10px] leading-4 text-slate-500">Thiết lập chỉ áp dụng cho tài khoản và thiết bị này. Nhắc sao lưu vẫn vào Thứ 2 lúc 10:00 và 15:00.</p>
+                {!canScheduleWhenClosed && (
+                  <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-[10px] leading-4 text-amber-900">
+                    Trên iPhone/iPad, bản web cần mạng để nhận thông báo nền. Muốn được nhắc ngoại tuyến khi đã đóng ứng dụng, cần bản iOS native có lịch thông báo cục bộ.
+                  </p>
+                )}
               </div>
             </div>
           )}
